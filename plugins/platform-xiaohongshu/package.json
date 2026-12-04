@@ -1,7 +1,7 @@
 {
   "name": "@nedia-matrix/platform-xiaohongshu",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "exports": {
     ".": {
@@ -16,9 +16,7 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "test": "vitest run --passWithNoTests",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
     "@nedia-matrix/automation-engine": "workspace:*",

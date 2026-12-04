@@ -1,0 +1,444 @@
+.settings-layout {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.settings-page-header > .workspace-header-copy {
+  flex: 1;
+}
+.settings-page-header .workspace-header-copy p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-tabs > button:focus-visible,
+.settings-tab-panel:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.settings-tab-panel {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+.settings-tab-panel[hidden] {
+  display: none;
+}
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.theme-option {
+  display: grid;
+  min-width: 0;
+  min-height: 56px;
+  justify-content: stretch;
+  padding: 10px 12px;
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+.theme-option:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-muted);
+}
+.theme-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.theme-option-copy {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.theme-option-copy > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+}
+.theme-option-copy strong {
+  font-size: 0.73rem;
+}
+.theme-check {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--accent-contrast);
+}
+.theme-option.selected .theme-check {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.technical-information .settings-list dd {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.runtime-settings-row {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 16px;
+}
+.platform-plugin-settings .runtime-settings-row + .runtime-settings-row {
+  border-top: 1px solid var(--border);
+}
+.runtime-stop-button {
+  color: var(--danger);
+}
+.runtime-stop-button:hover:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.runtime-settings-error {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.66rem;
+}
+
+.update-settings-body {
+  min-width: 0;
+}
+.update-settings-summary {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+.update-version {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.update-version small {
+  color: var(--text-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+}
+.update-latest-version {
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.62rem;
+  font-weight: 550;
+}
+.update-settings-feedback {
+  display: grid;
+  gap: 6px;
+}
+.update-download-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: var(--text-secondary);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+}
+.update-download-progress progress {
+  width: min(240px, 100%);
+  height: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background: var(--surface-active);
+  accent-color: var(--accent);
+}
+.update-download-progress progress::-webkit-progress-bar {
+  border-radius: 3px;
+  background: var(--surface-active);
+}
+.update-download-progress progress::-webkit-progress-value {
+  border-radius: 3px;
+  background: var(--accent);
+}
+.update-download-progress progress::-moz-progress-bar {
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.plugin-empty-state {
+  min-height: 140px;
+  padding: 24px;
+}
+
+.browser-onboarding,
+.plugin-install-dialog {
+  width: min(520px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-popover);
+}
+.browser-onboarding::backdrop,
+.plugin-install-dialog::backdrop {
+  background: rgb(0 0 0 / 48%);
+}
+.plugin-install-hint {
+  flex: 1;
+  min-width: 200px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.plugin-install-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.plugin-install-summary span {
+  display: grid;
+  gap: 6px;
+}
+.plugin-install-summary small {
+  color: var(--text-secondary);
+}
+.plugin-install-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.plugin-install-footer > button {
+  flex: none;
+  margin-left: auto;
+}
+.browser-onboarding .dialog-header {
+  display: block;
+  margin: 0;
+  padding: 0 0 20px;
+}
+.browser-onboarding .dialog-header h2 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+.browser-onboarding .dialog-header p {
+  padding-inline: 16px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.browser-onboarding-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+.browser-onboarding-hint {
+  flex: 1;
+  min-width: 160px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  line-height: 1.7;
+}
+.browser-onboarding-actions {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.runtime-access-form {
+  --runtime-input-width: 360px;
+}
+.runtime-access-form fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.runtime-password-control {
+  display: flex;
+  width: 100%;
+  max-width: calc(var(--runtime-input-width) + 40px);
+  align-items: center;
+  gap: 8px;
+}
+.runtime-password-control input {
+  min-width: 0;
+  flex: 1;
+}
+.runtime-access-form input:not([type="checkbox"]) {
+  max-width: var(--runtime-input-width);
+}
+.runtime-access-form .runtime-access-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+}
+.runtime-access-check input[type="checkbox"] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+.settings-header-actions > .theme-options {
+  display: grid;
+  width: 420px;
+  max-width: 100%;
+  gap: 8px;
+  margin-left: auto;
+  padding: 0;
+}
+.settings-overview-header .theme-option {
+  min-height: 34px;
+  padding: 8px 10px;
+}
+
+.technical-information .settings-list > div {
+  border-bottom: 0;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 20px;
+  padding: 3px 0;
+}
+.technical-information .settings-list dt {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.technical-information .settings-list dd {
+  color: var(--text);
+}
+.runtime-access-form .settings-editor {
+  grid-template-columns: minmax(0, 1fr) 144px;
+}
+
+.settings-header-info .update-version small {
+  font-family: inherit;
+}
+
+.runtime-origin-mode {
+  justify-content: space-between;
+}
+.runtime-origin-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.runtime-origin-row > input {
+  flex: 0 1 var(--runtime-input-width);
+}
+.runtime-origin-row > .settings-actions {
+  flex: none;
+}
+.runtime-origin-list {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.technical-information .settings-editor > .settings-editor-actions,
+.task-scheduling .settings-editor > .settings-editor-actions {
+  width: 180px;
+  max-width: 100%;
+  flex-direction: column;
+}
+.technical-information .settings-editor > .settings-editor-actions {
+  align-items: stretch;
+}
+.task-scheduling .settings-editor > .settings-editor-actions {
+  align-items: flex-end;
+}
+.task-scheduling .settings-editor-actions > .button-link {
+  width: 100%;
+  min-height: 32px;
+}
+.task-scheduling .settings-row-label > label {
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.task-scheduling .settings-row-label,
+.sync-rule-period {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.task-scheduling .settings-row-label input,
+.sync-rule-period input {
+  width: 100px;
+  max-width: 100%;
+}
+
+.sync-rule-period {
+  flex-wrap: nowrap;
+}
+.sync-rule-period > input {
+  flex: 0 1 100px;
+  min-width: 60px;
+}
+.sync-rule-period > strong,
+.sync-rule-period > span {
+  white-space: nowrap;
+}
+
+.sync-rule-controls {
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.sync-rule-period-editor {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 3px;
+  border-radius: 7px;
+  background: var(--surface-active);
+}
+.sync-rule-period-editor > input,
+.sync-rule-period-editor > button {
+  height: 30px;
+  min-height: 30px;
+}
+.sync-rule-period-editor > input {
+  padding-block: 0;
+  width: 64px;
+  min-width: 0;
+  flex: none;
+}
+.sync-rule-controls .settings-segmented-control {
+  flex: none;
+  flex-wrap: nowrap;
+}
+.sync-rule-unit {
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+}

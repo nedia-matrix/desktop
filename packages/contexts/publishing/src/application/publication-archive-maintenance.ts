@@ -30,12 +30,14 @@ export interface PublicationArchiveCleanupResult {
 
 export class PublicationArchiveMaintenance {
   private operationTail: Promise<void> = Promise.resolve();
+  private assetUsers = 0;
   constructor(
     private readonly publications: PublicationArchiveRepository,
     private readonly assets: PublicationArchiveAssetStore,
     private readonly activity: {
       hasActiveTask(publicationId: string): boolean;
       hasActiveAssetUsers?(): boolean;
+      additionalReferencedPaths?(): ReadonlySet<string>;
       now(): Date;
     } = {
       hasActiveTask: () => false,
@@ -49,10 +51,23 @@ export class PublicationArchiveMaintenance {
     },
   ) {}
 
+  async useAssets<T>(operation: () => Promise<T>): Promise<T> {
+    const pendingCleanup = this.operationTail;
+    this.assetUsers++;
+    try {
+      await pendingCleanup;
+      return await operation();
+    } finally {
+      this.assetUsers--;
+    }
+  }
+
   async usage(): Promise<PublicationArchiveUsage> {
     const publications = this.publications.list();
     const assets = await this.assets.list();
     const referencedPaths = publicationAssetPaths(publications);
+    for (const path of this.activity.additionalReferencedPaths?.() ?? [])
+      referencedPaths.add(path);
     const referencedBytes = sumAssetBytes(assets, referencedPaths);
     const totalBytes = sumAssetBytes(assets);
     return {
@@ -107,7 +122,18 @@ export class PublicationArchiveMaintenance {
       const initialAssets = await this.assets.list();
       const initialBytes = sumAssetBytes(initialAssets);
       const removedPublicationIds: string[] = [];
-      let remaining = this.publications.list();
+      const remaining = this.publications.list();
+      const sizes = new Map(
+        initialAssets.map((asset) => [asset.relativePath, asset.size]),
+      );
+      const references = new Map<string, number>();
+      for (const record of remaining)
+        for (const path of publicationAssetPaths([record]))
+          references.set(path, (references.get(path) ?? 0) + 1);
+      let referencedBytes = sumAssetBytes(
+        initialAssets,
+        new Set(references.keys()),
+      );
       const candidates = remaining
         .filter((record) =>
           Publication.rehydrate(record).canBeAutomaticallyCleanedFromArchive(
@@ -129,15 +155,15 @@ export class PublicationArchiveMaintenance {
           policy.retentionBefore !== undefined &&
           current.createdAt < policy.retentionBefore.toISOString();
         const overQuota =
-          policy.maxBytes !== undefined &&
-          sumAssetBytes(initialAssets, publicationAssetPaths(remaining)) >
-            policy.maxBytes;
+          policy.maxBytes !== undefined && referencedBytes > policy.maxBytes;
         if (!expired && !overQuota) continue;
         this.publications.remove(candidate.publication.id);
         removedPublicationIds.push(candidate.publication.id);
-        remaining = remaining.filter(
-          (record) => record.publication.id !== candidate.publication.id,
-        );
+        for (const path of publicationAssetPaths([current])) {
+          const count = references.get(path)! - 1;
+          references.set(path, count);
+          if (count === 0) referencedBytes -= sizes.get(path) ?? 0;
+        }
       }
       return this.removeUnreferencedAssets(
         removedPublicationIds,
@@ -170,13 +196,17 @@ export class PublicationArchiveMaintenance {
     const assets = inventory ?? (await this.assets.list());
     const beforeBytes = initialBytes ?? sumAssetBytes(assets);
     const referencedPaths = publicationAssetPaths(this.publications.list());
-    const unreferenced = this.activity.hasActiveAssetUsers?.()
-      ? []
-      : assets.filter(
-          ({ relativePath }) =>
-            !referencedPaths.has(relativePath) &&
-            (candidatePaths === undefined || candidatePaths.has(relativePath)),
-        );
+    for (const path of this.activity.additionalReferencedPaths?.() ?? [])
+      referencedPaths.add(path);
+    const unreferenced =
+      this.assetUsers > 0 || this.activity.hasActiveAssetUsers?.()
+        ? []
+        : assets.filter(
+            ({ relativePath }) =>
+              !referencedPaths.has(relativePath) &&
+              (candidatePaths === undefined ||
+                candidatePaths.has(relativePath)),
+          );
     const outcomes = await Promise.allSettled(
       unreferenced.map(({ relativePath }) => this.assets.remove(relativePath)),
     );
